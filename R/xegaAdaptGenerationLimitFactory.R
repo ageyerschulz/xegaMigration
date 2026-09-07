@@ -32,7 +32,7 @@ adaptSlowest<-function(lF)
 if (lF$slowestTime()<=lF$avgTime())
   {
   # The slowest process runs for the number of generation set by the user.
-    newLimit<-lF$Generation() 
+    newLimit<-lF$Generations() 
     # cat("adaptSlowest: generations(", generations, ")\n") 
     # cat(rep("*", 20), "\n")
     return(newLimit)

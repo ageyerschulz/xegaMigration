@@ -19,4 +19,5 @@ Version 0.5.0.4 (2026-07-16)
 
 - Function torus3DTop added.
 - xegaCommunicationTopology: torus3DTop added.
-
+- Bug fix: Generation changed to  Generations in adaptSlowest().
+ 
