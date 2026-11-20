@@ -1,6 +1,7 @@
 #!/bin/sh
 rm -rf ./test1/
 rm -rf ./test2/
+rm -rf ./test2S/
 rm -rf ./test3/
 rm -rf ./test4/
 rm -rf ./test5/

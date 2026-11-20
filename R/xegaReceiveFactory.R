@@ -88,6 +88,36 @@ genes<-c(genes, g) }
 return(genes)
 }
 
+#' Receive all messages not yet received (blocking). 
+#'
+#' @description All objects are received, if they exist.
+#'                
+#' @details mpiCleanup() is invoked before the end of xegaRun. It blocks, until all 
+#'          islands have terminated the main loop.
+#'
+#' @param lF      Local function configuration.
+#'
+#' @return The number of messages consumed.
+#'
+#' @family MPI communication
+#'
+#' @export
+mpiCleanup<-function(lF)
+{ invisible(lF$RmpiFNS$mpi.barrier())
+  result<-list()
+  i<-0
+while (lF$RmpiFNS$mpi.iprobe(source=lF$RmpiFNS$mpi.any.source(), 
+                             tag=lF$RmpiFNS$mpi.any.tag(), comm=1, status=0))
+{ # result[[i]]<-lF$RmpiFNS$mpi.recv.Robj(source=lF$RmpiFNS$mpi.any.source(), 
+  result<-lF$RmpiFNS$mpi.recv.Robj(source=lF$RmpiFNS$mpi.any.source(), 
+                             tag=lF$RmpiFNS$mpi.any.tag(), comm=1, status=0)
+  i<-i+1}
+# saveRDS(result, file.path(lF$path(),"CleanUP.rds"))
+# cat("*** mpiCleanup: result ***\n")
+# print(result)
+return(i)
+}
+
 #' Receive a result (non-blocking).
 #'
 #' @description A result object (\code{tag=8}) is received, if one exists.
@@ -95,7 +125,7 @@ return(genes)
 #'
 #' @param lF      Local function configuration.
 #'
-#' @return  A result object or an empty list.
+#' @return 0 
 #'
 #' @family MPI communication
 #'
@@ -106,6 +136,7 @@ if (lF$RmpiFNS$mpi.iprobe(source=lF$RmpiFNS$mpi.any.source(), tag=8, comm=1, sta
 { result[[1]]<-lF$RmpiFNS$mpi.recv.Robj(source=lF$RmpiFNS$mpi.any.source(), tag=8, comm=1, status=0)}
 return(result)
 }
+
 
 #' Receive genes from neighbor processes (blocking).
 #'

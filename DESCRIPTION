@@ -1,6 +1,6 @@
 Package: xegaMigration 
 Title: 'Xega' Island Models
-Version: 0.5.0.4
+Version: 0.5.0.5
 Authors@R: c(
     person(given = "Andreas",
            family = "Geyer-Schulz",
@@ -30,10 +30,10 @@ License: MIT + file LICENSE
 URL: https://github.com/ageyerschulz/xegaMigration
 Encoding: UTF-8
 LazyData: false
-RoxygenNote: 7.3.3
 Depends: R (>= 3.5.0)
 Imports:
 	xegaSelectGene (>= 1.0.0.4),
         xegaPopulation
 Suggests: 
         testthat (>= 3.0.0)
+Config/roxygen2/version: 8.0.0

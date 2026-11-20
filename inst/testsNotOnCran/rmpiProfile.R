@@ -16,6 +16,7 @@ RmpiFNS$mpi.recv.Robj<-Rmpi::mpi.recv.Robj
 RmpiFNS$mpi.iprobe<-Rmpi::mpi.iprobe
 RmpiFNS$mpi.probe<-Rmpi::mpi.probe
 RmpiFNS$mpi.any.source<-Rmpi::mpi.any.source
+RmpiFNS$mpi.any.tag<-Rmpi::mpi.any.tag
 RmpiFNS$mpi.parLapply<-Rmpi::mpi.parLapply
 RmpiFNS$mpi.barrier<-Rmpi::mpi.barrier
 RmpiFNS$mpi.finalize<-Rmpi::mpi.finalize
